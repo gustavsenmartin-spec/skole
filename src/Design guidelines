@@ -1,0 +1,187 @@
+🎨 DESIGN GUIDELINE – School CRM (Enterprise SaaS Style)
+
+Use this as the global design system for the entire app.
+Do not redesign per page. Follow consistently.
+
+⸻
+
+1️⃣ Overall Design Principles
+	•	Clean, calm, professional B2B interface
+	•	Lots of whitespace
+	•	Clear hierarchy
+	•	Minimal borders
+	•	Subtle shadows
+	•	Consistent spacing (8px spacing system)
+	•	No visual clutter
+	•	No bright saturated colors
+
+Inspiration:
+Linear.app, Stripe Dashboard, Notion settings pages.
+
+⸻
+
+2️⃣ Color System
+
+Backgrounds
+	•	Main background: slate-50
+	•	Cards: white
+	•	Subtle sections: slate-100
+	•	Hover states: slate-50 or blue-50
+
+Primary Color
+	•	Primary accent: blue-600
+	•	Primary hover: blue-700
+	•	Primary light: blue-50
+	•	Primary border: blue-100
+
+Text
+	•	Main heading: slate-900
+	•	Body text: slate-700
+	•	Secondary text: slate-500
+	•	Disabled text: slate-400
+
+Status Colors
+	•	Success: emerald-600
+	•	Warning: amber-500
+	•	Danger: red-600
+	•	Info: blue-600
+
+Never use more than one strong accent color on the same page.
+
+⸻
+
+3️⃣ Typography Scale
+
+Use maximum 3–4 text sizes per page.
+	•	Page title: text-2xl font-semibold text-slate-900
+	•	Section title: text-lg font-semibold text-slate-800
+	•	Card label: text-sm text-slate-500
+	•	Body text: text-base text-slate-700
+	•	KPI numbers: text-3xl font-semibold text-slate-900
+
+Avoid bold everywhere. Use font-weight for hierarchy only.
+
+⸻
+
+4️⃣ Spacing System (Strict 8px scale)
+
+Use only these spacing values:
+	•	8px → gap-2
+	•	16px → gap-4
+	•	24px → gap-6
+	•	32px → gap-8
+	•	40px → gap-10
+
+Section spacing:
+	•	Between major sections: mb-8
+	•	Between cards: gap-6
+	•	Inside cards padding: p-6
+
+Never mix random spacing values.
+
+⸻
+
+5️⃣ Cards
+
+Cards must follow this style:
+	•	Background: bg-white
+	•	Border: border border-slate-200
+	•	Border radius: rounded-2xl
+	•	Shadow: shadow-sm
+	•	Padding: p-6
+
+Do NOT add heavy shadows.
+Do NOT use dark borders.
+
+⸻
+
+6️⃣ Tabs (Navigation Style)
+
+Tabs should look modern and soft.
+
+Container:
+	•	Subtle background bg-slate-100
+	•	Rounded container rounded-2xl
+	•	Padding px-4 pt-3
+	•	No strong borders
+
+Active tab:
+	•	Background: white
+	•	Text: slate-900
+	•	Subtle shadow: shadow-sm
+
+Inactive tab:
+	•	Text: slate-500
+	•	Hover: hover:bg-slate-50
+
+Tabs should feel lightweight, not heavy.
+
+⸻
+
+7️⃣ Buttons
+
+Primary Button:
+	•	bg-blue-600 text-white
+	•	hover:bg-blue-700
+	•	rounded-xl
+	•	px-4 py-2
+	•	font-medium
+
+Secondary Button:
+	•	bg-white
+	•	border border-slate-300
+	•	text-slate-700
+	•	hover:bg-slate-50
+
+Avoid large pill shapes unless intentional.
+
+⸻
+
+8️⃣ Forms
+	•	Labels: text-sm text-slate-600
+	•	Inputs: border border-slate-300
+	•	Focus: focus:ring-2 focus:ring-blue-200
+	•	Rounded: rounded-xl
+	•	Vertical spacing: space-y-4
+
+Do not overcrowd forms.
+
+⸻
+
+9️⃣ Data Tables
+	•	No heavy grid lines
+	•	Only horizontal dividers (border-b border-slate-100)
+	•	Hover row: hover:bg-slate-50
+	•	Header text: text-sm font-medium text-slate-600
+
+Avoid zebra striping unless necessary.
+
+⸻
+
+🔟 Layout Structure
+
+Each main page should follow this structure:
+	1.	Page title + status badge
+	2.	KPI cards (if relevant)
+	3.	Tabs
+	4.	Content section (cards or tables)
+
+Never mix everything into one flat layout.
+
+⸻
+
+11️⃣ Interaction Principles
+	•	Use hover states everywhere clickable
+	•	Use subtle transitions (transition-all)
+	•	Avoid animations unless meaningful
+	•	Avoid visual noise
+
+⸻
+
+12️⃣ What To Avoid
+	•	Too many borders
+	•	Too many colors
+	•	Large drop shadows
+	•	Inconsistent padding
+	•	Bold text everywhere
+	•	Dark backgrounds

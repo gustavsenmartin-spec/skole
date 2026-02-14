@@ -1,0 +1,1072 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "EntityCore API",
+    "description": "Web API built for EntityCore",
+    "termsOfService": "https://entitycore.io/",
+    "contact": {
+      "name": "Check out our website",
+      "url": "https://entitycore.io/"
+    },
+    "license": {
+      "name": "Commercial license",
+      "url": "https://entitycore.io/"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/api/Blimedfeed/GetTopBidrag": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get top 10 bidrag by price or date",
+        "parameters": [
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "valid values - \"price\", \"date\"",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 10",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/getallbyfylke": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data from all COUNTIES",
+        "parameters": [
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "price or averageamount or title",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/getbyfylke": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data by specific county",
+        "parameters": [
+          {
+            "name": "fylkesnummer",
+            "in": "query",
+            "description": "numeric value - for ex. 56 (For Finnmark)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "price or averageamount or title",
+            "schema": {
+              "type": "string",
+              "default": "title"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetTopBidragByFylke": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get top 10 bidrag by price or date",
+        "parameters": [
+          {
+            "name": "fylkesnummer",
+            "in": "query",
+            "description": "numeric value - for ex. 56 (For Finnmark)",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "valid values - \"price\", \"date\"",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 10",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetAllByGiverType": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data by all givertype \"annet, kommune, kirke, næringsliv, skole, barnehage, bøsse, privat, organisasjon\"",
+        "parameters": [
+          {
+            "name": "orderby",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetByGiverType": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data for specific givertype",
+        "parameters": [
+          {
+            "name": "givertype",
+            "in": "query",
+            "description": "valid values - annet, kommune, kirke, næringsliv, skole, barnehage, bøsse, privat, organisasjon, regjeringen",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "valid values - \"price\", \"date\"",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 10",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetAllByKommune": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data from all municipalities",
+        "parameters": [
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "price, averageamount, title",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 50",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetByKommune": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data by specific municipality",
+        "parameters": [
+          {
+            "name": "kommuneid",
+            "in": "query",
+            "description": "numeric value - for ex. 4204 (For Kristiansand)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "\"price\" or \"date\"",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 10",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetAllByDugnad": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data from all dugnad",
+        "parameters": [
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "title or price",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 10",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetByDugnad": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data for specific dugnadid",
+        "parameters": [
+          {
+            "name": "dugnadnavn",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "valid values - \"price\", \"date\"",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 10",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetByBidragtype": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data by bidrag type",
+        "parameters": [
+          {
+            "name": "bidragstype",
+            "in": "query",
+            "description": "OCR, VIPPS, GIVERSTAFETT, CREMUL or SPLEIS",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "price or date",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 10",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/GetByPaymentMethod": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "summary": "get data by betalingsmetode",
+        "parameters": [
+          {
+            "name": "betalingsmetode",
+            "in": "query",
+            "description": "Card, Vipps, Invoice",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "price or date",
+            "schema": {
+              "type": "string",
+              "default": "price"
+            }
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "description": "date value - format yyyy-MM-dd",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "description": "numerice value - default 10",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "pagenumber",
+            "in": "query",
+            "description": "numerice value - pagenumber",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Blimedfeed/ping": {
+      "get": {
+        "tags": [
+          "Blimedfeed"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Bidrag": {
+        "type": "object",
+        "properties": {
+          "giver": {
+            "type": "string",
+            "nullable": true
+          },
+          "dato": {
+            "type": "string",
+            "nullable": true
+          },
+          "belop": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "snittbelop": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "antall": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "formatertbelop": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "fylkesnummer": {
+            "type": "string",
+            "nullable": true
+          },
+          "fylkenavn": {
+            "type": "string",
+            "nullable": true
+          },
+          "kommunenavn": {
+            "type": "string",
+            "nullable": true
+          },
+          "kommuneid": {
+            "type": "string",
+            "nullable": true
+          },
+          "dugnad_tittel": {
+            "type": "string",
+            "nullable": true
+          },
+          "dugnadid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bidrag_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "betalingsmetode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FeedResponse": {
+        "type": "object",
+        "properties": {
+          "__type": {
+            "type": "string",
+            "nullable": true
+          },
+          "total": {
+            "type": "integer",
+            "description": "total bidrag",
+            "format": "int32"
+          },
+          "formaterttotal": {
+            "type": "string",
+            "nullable": true
+          },
+          "snittbelop": {
+            "type": "string",
+            "description": "snittbelop per innbygger",
+            "nullable": true
+          },
+          "givertype": {
+            "type": "string",
+            "nullable": true
+          },
+          "fylke": {
+            "type": "string",
+            "description": "fylkesnummer - numeric value",
+            "nullable": true,
+            "example": "56 (for Finnmark)"
+          },
+          "kommune": {
+            "type": "string",
+            "description": "kommuneid - numeric value",
+            "nullable": true,
+            "example": "4204 (for Kristiansand)"
+          },
+          "dugnad_tittel": {
+            "type": "string",
+            "nullable": true
+          },
+          "bidrag_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "betalingsmetode": {
+            "type": "string",
+            "nullable": true
+          },
+          "filterby": {
+            "type": "string",
+            "nullable": true
+          },
+          "orderby": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "bidrag": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Bidrag"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "basic": {
+        "type": "http",
+        "description": "Basic Authorization header using username:password",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "basic": [ ]
+    }
+  ]
+}
