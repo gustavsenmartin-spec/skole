@@ -125,9 +125,43 @@ export const storageService = {
 
     // --- LOOKUPS ---
     getLookups: async () => {
-        // In a real app, these might come from DB tables like 'fylker', 'status', etc.
-        // For now, we keep them static or you can migrate them to DB if preferred.
-        return SEED_DATA.lookups;
+        // Fetch dynamic lookups from DB
+        const { data: responsiblePersons, error } = await supabase
+            .from('responsible_persons')
+            .select('*')
+            .order('navn');
+
+        const lookups = { ...SEED_DATA.lookups };
+
+        if (!error && responsiblePersons && responsiblePersons.length > 0) {
+            lookups.ansvarlig_tva = responsiblePersons.map(p => ({
+                id: p.id,
+                navn: p.navn,
+                epost: p.epost
+            }));
+        }
+
+        return lookups;
+    },
+
+    // --- RESPONSIBLE PERSONS ---
+    saveResponsiblePerson: async (person) => {
+        const { data, error } = await supabase
+            .from('responsible_persons')
+            .insert(person)
+            .select()
+            .single();
+
+        if (error) throw error;
+        return data;
+    },
+
+    deleteResponsiblePerson: async (id) => {
+        const { error } = await supabase
+            .from('responsible_persons')
+            .delete()
+            .eq('id', id);
+        if (error) throw error;
     },
 
     // --- SCHOOLS ---
@@ -248,6 +282,18 @@ export const storageService = {
             if (error) throw error;
             return { ...data, skole_id: data.id.toString() };
         }
+    },
+
+    updateSchoolAnsvarlig: async (schoolId, ansvarligId) => {
+        const { data, error } = await supabase
+            .from('schools')
+            .update({ ansvarlig_tva_id: ansvarligId })
+            .eq('id', schoolId)
+            .select()
+            .single();
+
+        if (error) throw error;
+        return { ...data, skole_id: data.id.toString() };
     },
 
     deleteSchool: async (id) => {

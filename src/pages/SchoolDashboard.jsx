@@ -260,9 +260,35 @@ const SchoolDashboard = () => {
                                         </span>
                                     </td>
                                     <td className="px-6 py-6 whitespace-nowrap">
-                                        <div className="flex items-center gap-1.5 text-sm font-medium text-slate-700">
+                                        <div className="flex items-center gap-1.5 text-sm font-medium text-slate-700" onClick={(e) => e.stopPropagation()}>
                                             <User size={14} className="text-slate-400" />
-                                            {school.ansvarlig_navn || 'Ikke satt'}
+                                            <select
+                                                className="bg-transparent border-none focus:ring-0 cursor-pointer hover:bg-slate-100 rounded text-sm py-1 pl-1 pr-6 truncate max-w-[150px]"
+                                                value={school.ansvarlig_tva_id || ''}
+                                                onChange={async (e) => {
+                                                    const newValue = e.target.value;
+                                                    // Optimistic update
+                                                    setSchools(prev => prev.map(s =>
+                                                        s.skole_id === school.skole_id
+                                                            ? { ...s, ansvarlig_tva_id: newValue, ansvarlig_navn: lookups.ansvarlig_tva.find(a => a.id === newValue)?.navn }
+                                                            : s
+                                                    ));
+
+                                                    try {
+                                                        await storageService.updateSchoolAnsvarlig(school.skole_id, newValue);
+                                                    } catch (error) {
+                                                        console.error("Failed to update responsible:", error);
+                                                        // Revert on error could be added here
+                                                    }
+                                                }}
+                                            >
+                                                <option value="">Ikke satt</option>
+                                                {lookups?.ansvarlig_tva.map(ansvarlig => (
+                                                    <option key={ansvarlig.id} value={ansvarlig.id}>
+                                                        {ansvarlig.navn}
+                                                    </option>
+                                                ))}
+                                            </select>
                                         </div>
                                     </td>
                                     <td className="px-6 py-6 whitespace-nowrap text-right">
